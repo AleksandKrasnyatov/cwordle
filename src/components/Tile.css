@@ -1,0 +1,130 @@
+.tile {
+  width: var(--tile-size);
+  height: var(--tile-size);
+}
+
+.tile__content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-border);
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.tile--filled .tile__content {
+  border-color: #565758;
+}
+
+.tile--active .tile__content {
+  border-color: #818384;
+}
+
+.tile--filled:not(.tile--reveal) .tile__content {
+  animation: pop 0.1s ease;
+}
+
+.tile--correct .tile__content {
+  background: var(--color-correct);
+  border-color: transparent;
+}
+
+.tile--present .tile__content {
+  background: var(--color-present);
+  border-color: transparent;
+}
+
+.tile--absent .tile__content {
+  background: var(--color-absent);
+  border-color: transparent;
+}
+
+.tile--reveal.tile--correct .tile__content {
+  animation: reveal-correct 0.5s ease forwards;
+}
+
+.tile--reveal.tile--present .tile__content {
+  animation: reveal-present 0.5s ease forwards;
+}
+
+.tile--reveal.tile--absent .tile__content {
+  animation: reveal-absent 0.5s ease forwards;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes reveal-correct {
+  0% {
+    transform: rotateX(0);
+    background: transparent;
+    border-color: #565758;
+  }
+  50% {
+    transform: rotateX(-90deg);
+  }
+  100% {
+    transform: rotateX(0);
+    background: var(--color-correct);
+    border-color: transparent;
+  }
+}
+
+@keyframes reveal-present {
+  0% {
+    transform: rotateX(0);
+    background: transparent;
+    border-color: #565758;
+  }
+  50% {
+    transform: rotateX(-90deg);
+  }
+  100% {
+    transform: rotateX(0);
+    background: var(--color-present);
+    border-color: transparent;
+  }
+}
+
+@keyframes reveal-absent {
+  0% {
+    transform: rotateX(0);
+    background: transparent;
+    border-color: #565758;
+  }
+  50% {
+    transform: rotateX(-90deg);
+  }
+  100% {
+    transform: rotateX(0);
+    background: var(--color-absent);
+    border-color: transparent;
+  }
+}
+
+@media (max-width: 400px) {
+  .tile__content {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-height: 680px) {
+  .tile__content {
+    font-size: 1.65rem;
+  }
+}

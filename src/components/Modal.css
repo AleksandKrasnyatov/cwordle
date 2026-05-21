@@ -1,0 +1,47 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.modal {
+  width: min(100%, 22rem);
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.modal__title {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.modal__body {
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.modal__body p {
+  margin: 0;
+}
+
+.modal__button {
+  padding: 0.65rem 1.5rem;
+  border-radius: 4px;
+  background: var(--color-correct);
+  color: #fff;
+  font-weight: 700;
+}
+
+.modal__button:active {
+  filter: brightness(0.92);
+}

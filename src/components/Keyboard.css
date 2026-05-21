@@ -1,0 +1,77 @@
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.keyboard__row {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.keyboard__key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 3.625rem;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+  background: var(--color-key);
+  color: var(--color-key-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex: 1;
+  max-width: 2.75rem;
+}
+
+.keyboard__key--wide {
+  flex: 1.5;
+  max-width: none;
+  font-size: 0.75rem;
+}
+
+.keyboard__key--correct {
+  background: var(--color-correct);
+}
+
+.keyboard__key--present {
+  background: var(--color-present);
+}
+
+.keyboard__key--absent {
+  background: var(--color-absent);
+}
+
+.keyboard__key:active:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+@media (max-width: 400px) {
+  .keyboard__row {
+    gap: 0.25rem;
+  }
+
+  .keyboard__key {
+    min-width: 1.85rem;
+    height: 3.25rem;
+    font-size: 0.75rem;
+    max-width: 2.25rem;
+  }
+
+  .keyboard__key--wide {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-height: 680px) {
+  .keyboard__key {
+    height: 2.875rem;
+  }
+}

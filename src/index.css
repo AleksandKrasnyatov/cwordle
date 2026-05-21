@@ -1,0 +1,59 @@
+:root {
+  --color-bg: #121213;
+  --color-text: #ffffff;
+  --color-border: #3a3a3c;
+  --color-key: #818384;
+  --color-key-text: #ffffff;
+  --color-correct: #538d4e;
+  --color-present: #b59f3b;
+  --color-absent: #3a3a3c;
+  --color-header-border: #3a3a3c;
+  --color-toast-bg: #ffffff;
+  --color-toast-text: #121213;
+  --tile-size: clamp(3.5rem, 14vw, 3.75rem);
+  --font-main: 'Helvetica Neue', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-main);
+  font-size: 16px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+strong {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
